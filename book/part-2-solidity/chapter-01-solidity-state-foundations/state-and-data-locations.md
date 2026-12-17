@@ -1,5 +1,8 @@
 # 状态与数据区域
 
+> **时效注记（2026-12）**：除了 `storage` / `memory` / `calldata`，Cancun 之后 EVM 还多了**瞬态存储（transient storage，EIP-1153）**：数据只在一笔交易内存在、结束后自动清除，适合重入锁和临时记账；Solidity 0.8.28 起完整支持值类型的 `transient` 状态变量。另外，Solidity 0.9.0（2026-12-08）已发布，移除了 ABI coder v1、`virtual` modifier 等旧特性，但本章讲的状态设计原则不变。详见 [2026 版时效注记](/appendix/version-notes)。
+
+
 ## 先理解什么
 
 很多前端开发者第一次学 Solidity，会自然地把它理解成「JavaScript / TypeScript 风格语法 + 一些特殊关键字」。`uint256` 像 `number`，`mapping` 像 `Record`，`event` 像 `console.log`，`modifier` 像装饰器。

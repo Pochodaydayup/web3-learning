@@ -1,5 +1,8 @@
 # 集中流动性协议应该怎样读
 
+> **时效注记（2026-12）**：Uniswap V4（2025 年上线）在 V3 集中流动性的基础上加入 singleton、hooks 与 flash accounting。本章先把 V3 的 Tick、流动性与 Fee Growth 读透，再去看 V4 会顺很多。详见 [2026 版时效注记](/appendix/version-notes)。
+
+
 ## 先理解什么
 
 如果你读过或接过多年前 Uniswap V2 的前端，对 AMM 的直觉大概是这样：一个池子就是 `token0` 和 `token1` 两个储备，价格由 `reserve1 / reserve0` 决定，所有人都往同一个池子里加流动性，LP 拿到可互换的 LP token，手续费让池子里的余额慢慢变多。

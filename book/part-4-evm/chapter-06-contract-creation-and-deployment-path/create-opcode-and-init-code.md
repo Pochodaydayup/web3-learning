@@ -1,5 +1,8 @@
 # CREATE、init code 与 runtime code 到底怎样协作
 
+> **时效注记（2026-12）**：正文里的 24 KiB（EIP-170）与 48 KiB（EIP-3860）是当前主网（Osaka）的上限。计划中的 Glamsterdam 会用 **EIP-7954** 把运行时代码上限提高到 **64 KiB**、initcode 提高到 **128 KiB**；Solidity 0.8.39 起用 `--evm-version amsterdam` 会按新上限提示，但默认仍按 Osaka 的旧上限。主网尚未激活前，部署仍受 24 KiB 限制。详见 [2026 版时效注记](/appendix/version-notes)。
+
+
 ## 先理解什么
 
 写前端时，你对「部署」的直觉大概是：`npm run build` 产出一个 bundle，上传到服务器或 CDN，之后用户访问某个 URL 就能拿到这版应用。部署是「把产物放到一个位置」，位置固定，内容可替换；构建产物和运行中的代码几乎是一回事。

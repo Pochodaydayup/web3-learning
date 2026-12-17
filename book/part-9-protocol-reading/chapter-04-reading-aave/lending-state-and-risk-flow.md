@@ -1,5 +1,8 @@
 # 借贷状态、风险参数与清算主线
 
+> **时效注记（2026-12）**：Aave V4 已在 2026 年上线并扩展到多条链（2026-12 公开报道显示 TVL 约 19 亿美元、覆盖五条链），并支持代币化股票等新抵押品。本章仍以 V3 的 Reserve / 债务 / 健康因子主线作为教学入口；理解 V3 之后再对照 V4 会更轻松。详见 [2026 版时效注记](/appendix/version-notes)。
+
+
 ## 先理解什么
 
 如果你做过借贷协议的前端，界面上大概有这些数字：Supply APY、Borrow APY、Health Factor、Available to Borrow、Liquidation Price、你的存款余额和借款余额。用户点「Supply」「Borrow」「Repay」「Withdraw」，你调用对应函数，然后刷新数据。

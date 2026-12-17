@@ -1,5 +1,8 @@
 # 如何让 Foundry 项目在不同机器上仍然可复现
 
+> **时效注记（2026-12）**：Solidity 0.9.0 已于 2026-12-08 发布（首个自 0.8.0 以来的 breaking release），0.8 系列停在 0.8.39；0.9.0 移除了 ABI coder v1、`virtual` modifier、旧 EVM 版本支持等。无论用 0.8.x 还是 0.9.x，都把 `solc_version` 固定下来，并在升级时当作一次正式变更验证。详见 [2026 版时效注记](/appendix/version-notes)。
+
+
 ## 先理解什么
 
 前端项目对「可复现」的直觉通常是：`package.json` 写依赖范围，`package-lock.json` 锁具体版本，`.nvmrc` 或 `engines` 写 Node 版本，CI 里 `npm ci` 从锁文件安装。只要仓库里有这几样，别人克隆下来基本就能跑。

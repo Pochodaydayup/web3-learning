@@ -183,6 +183,7 @@ export default defineConfig({
         text: "附录",
         items: [
           { text: "资料索引", link: "/appendix/resources" },
+          { text: "2026 时效注记", link: "/appendix/version-notes" },
           { text: "常见问题", link: "/appendix/faq" },
           { text: "术语表", link: "/appendix/glossary" }
         ]

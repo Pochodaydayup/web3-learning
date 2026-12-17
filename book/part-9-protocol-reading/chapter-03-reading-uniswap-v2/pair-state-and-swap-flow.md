@@ -1,5 +1,8 @@
 # Pair 状态与 Swap 主线如何阅读
 
+> **时效注记（2026-12）**：Uniswap V4 已于 2025 年初上线，用 singleton `PoolManager` + hooks 重新组织了池子与状态；2026 年又出现了 permissioned pools、aggregator hooks 等演进。读完本章的 V2 模型（储备 → 价格 → 不变量）再读 V4，会更容易看清 hooks 到底改变了什么。详见 [2026 版时效注记](/appendix/version-notes)。
+
+
 ## 先理解什么
 
 如果你做过去中心化交易所的前端，对 swap 的直觉大概是这样：用户输入数量，页面调用某个报价接口算出能换多少，用户确认后调 Router 的 `swapExactTokensForTokens`，交易成功，余额刷新。这很像一个「后端算价、前端提交、账本更新」的流程。
