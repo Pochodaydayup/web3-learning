@@ -1,3 +1,7 @@
 node_modules
 book/.vitepress/dist
 .DS_Store
+code/contracts-lab/lib
+code/contracts-lab/out
+code/contracts-lab/cache
+code/contracts-lab/broadcast

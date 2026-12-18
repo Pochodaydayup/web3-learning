@@ -1,6 +1,13 @@
 # 实验台：在浏览器里跑 Foundry
 
-`forge` 是一个原生命令行程序，**GitHub Pages 只是静态托管，没法在网页里直接执行它**。想在浏览器里直接敲 `forge test`，需要的是「浏览器里的云端开发环境」——最省事的就是 GitHub Codespaces。
+`forge` 是原生命令行程序，GitHub Pages 只是静态托管，没法在网页里直接执行它。不过页面上的按钮可以**触发 GitHub Actions**，让 GitHub 的云端 runner 替你运行 `forge build` 和 `forge test`，并把结果显示在页面里。
+
+## 点击按钮在线验证
+
+<LabVerify />
+
+- 没有填写 Token 时，点击「运行验证」会打开发布在 GitHub 的 Actions 页面，登录后点 **Run workflow** 即可；
+- 填写一个有该仓库 Actions 权限的 GitHub Token 后，可以在当前页面一键触发并轮询运行结果（Token 只存在你本机浏览器的 localStorage，不会上传到别处）。
 
 ## 一键在浏览器里打开实验台
 

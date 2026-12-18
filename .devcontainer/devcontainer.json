@@ -7,7 +7,7 @@
       "version": "lts"
     }
   },
-  "postCreateCommand": "curl -L https://foundry.paradigm.xyz | bash && $HOME/.foundry/bin/foundryup && echo 'export PATH=\"$HOME/.foundry/bin:$PATH\"' >> $HOME/.bashrc && cd code/contracts-lab && $HOME/.foundry/bin/forge install foundry-rs/forge-std --no-commit",
+  "postCreateCommand": "curl -L https://foundry.paradigm.xyz | bash && $HOME/.foundry/bin/foundryup && echo 'export PATH=\"$HOME/.foundry/bin:$PATH\"' >> $HOME/.bashrc && mkdir -p code/contracts-lab/lib && (git clone --depth 1 https://github.com/foundry-rs/forge-std code/contracts-lab/lib/forge-std || true)",
   "remoteEnv": {
     "PATH": "${containerEnv:HOME}/.foundry/bin:${containerEnv:PATH}"
   },
