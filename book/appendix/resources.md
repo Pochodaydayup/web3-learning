@@ -16,6 +16,11 @@
 - 每章 `reading.md` 中的必读、进阶和实战材料
 - [学习方法](/study-method) 与 [源码阅读指南](/source-code-reading-guide)
 - [2026 版时效注记](/appendix/version-notes)：协议/工具链最新状态与阅读对照
+- [2026 版时效注记](/appendix/version-notes) · [EIP 与升级跟踪手册](/appendix/upgrade-tracking)
+- [面试与审查速查卡](/appendix/cheat-sheets) · [核心模型图示集](/appendix/diagrams)
+- [安全事件复盘库](/case-studies/)：15 个真实安全事件复盘
+- 2026 增补专题卷：[账户抽象与钱包工程](/part-11-account-abstraction/) · [密码学与 ZK 入门](/part-12-cryptography-zk/) · [L2 与跨链](/part-13-l2-crosschain/) · [dApp 数据层与索引工程](/part-14-data-indexing/) · [DeFi 2026 前沿](/part-15-defi-frontier/) · [进阶测试与形式化验证](/part-16-testing-formal/)
+- 配套实验代码：仓库根目录 `code/contracts-lab/`（Foundry 项目，运行方式见 `code/README.md`）
 
 ## 源码入口
 
