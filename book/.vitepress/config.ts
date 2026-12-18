@@ -14,6 +14,7 @@ const bookRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."
 
 const chapterArticleLabels: Record<string, string> = {
   exercises: "练习题",
+  solutions: "参考答案",
   practice: "项目实践",
   reading: "延伸阅读"
 };
@@ -57,6 +58,56 @@ function withChapterArticles(items: SidebarItem[]): SidebarItem[] {
     const children = getChapterArticles(`${match[1]}/${match[2]}`, item.link!);
     return children.length ? { ...item, collapsed: true, items: children } : item;
   });
+}
+
+function getChapterLabel(indexFile: string, fallback: string) {
+  if (!fs.existsSync(indexFile)) return fallback;
+  const firstLine = fs.readFileSync(indexFile, "utf8").split(/\r?\n/, 1)[0]?.trim() ?? "";
+  const match =
+    firstLine.match(/^#\s*(第\s*\d+\s*章)\s*[：:]\s*(.*)$/) ??
+    firstLine.match(/^#\s*(第\s*\d+\s*章)\s+(.*)$/);
+  if (match) return `${match[1].replace(/\s+/g, " ")} ${match[2].trim()}`.trim();
+  return fallback;
+}
+
+function buildVolumeGroup(dirName: string, volumeText: string, introText: string): SidebarItem {
+  const dir = path.join(bookRoot, dirName);
+  const chapters = fs.existsSync(dir)
+    ? fs
+        .readdirSync(dir, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory() && /^chapter-\d+-/.test(entry.name))
+        .map((entry) => entry.name)
+        .sort()
+    : [];
+
+  return {
+    text: volumeText,
+    items: [
+      { text: introText, link: `/${dirName}/` },
+      ...chapters.map((chapter) => ({
+        text: getChapterLabel(path.join(dir, chapter, "index.md"), chapter),
+        link: `/${dirName}/${chapter}/`
+      }))
+    ]
+  };
+}
+
+function buildCaseStudiesGroup(): SidebarItem {
+  const dir = path.join(bookRoot, "case-studies");
+  const files = fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((name) => name.endsWith(".md") && name !== "index.md").sort()
+    : [];
+
+  return {
+    text: "安全案例复盘",
+    items: [
+      { text: "案例索引", link: "/case-studies/" },
+      ...files.map((file) => {
+        const base = file.replace(/\.md$/, "");
+        return { text: readTitle(path.join(dir, file)) || base, link: `/case-studies/${base}` };
+      })
+    ]
+  };
 }
 
 const sidebar: SidebarItem[] = (
@@ -213,11 +264,21 @@ const sidebar: SidebarItem[] = (
         { text: "第 8 章 专业化方向与长期定位", link: "/part-10-training/chapter-08-specialization-and-long-term-positioning/" }
       ]
     },
+    buildVolumeGroup("part-11-account-abstraction", "卷十一：账户抽象与钱包工程", "卷十一导读"),
+    buildVolumeGroup("part-12-cryptography-zk", "卷十二：密码学与 ZK 入门", "卷十二导读"),
+    buildVolumeGroup("part-13-l2-crosschain", "卷十三：L2 与跨链", "卷十三导读"),
+    buildVolumeGroup("part-14-data-indexing", "卷十四：dApp 数据层与索引工程", "卷十四导读"),
+    buildVolumeGroup("part-15-defi-frontier", "卷十五：DeFi 2026 前沿", "卷十五导读"),
+    buildVolumeGroup("part-16-testing-formal", "卷十六：进阶测试与形式化验证", "卷十六导读"),
+    buildCaseStudiesGroup(),
     {
       text: "附录",
       items: [
         { text: "资料索引", link: "/appendix/resources" },
         { text: "2026 时效注记", link: "/appendix/version-notes" },
+        { text: "面试与审查速查卡", link: "/appendix/cheat-sheets" },
+        { text: "EIP 与升级跟踪手册", link: "/appendix/upgrade-tracking" },
+        { text: "核心模型图示集", link: "/appendix/diagrams" },
         { text: "常见问题", link: "/appendix/faq" },
         { text: "术语表", link: "/appendix/glossary" }
       ]

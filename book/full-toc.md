@@ -109,3 +109,86 @@
 6. [第 6 章 协作、简历与求职路径](/part-10-training/chapter-06-collaboration-resume-and-job-search/)
 7. [第 7 章 开源贡献与公开可信度](/part-10-training/chapter-07-open-source-and-public-credibility/)
 8. [第 8 章 专业化方向与长期定位](/part-10-training/chapter-08-specialization-and-long-term-positioning/)
+
+## 卷十一：账户抽象与钱包工程
+
+1. [第 1 章 为什么需要账户抽象](/part-11-account-abstraction/chapter-01-eoa-to-smart-account/)
+2. [第 2 章 EIP-7702：让 EOA 委托代码](/part-11-account-abstraction/chapter-02-eip-7702-delegation/)
+3. [第 3 章 ERC-4337：UserOperation 与 EntryPoint](/part-11-account-abstraction/chapter-03-erc-4337-useroperation/)
+4. [第 4 章 智能账户架构：模块、Session Key 与恢复](/part-11-account-abstraction/chapter-04-smart-account-architecture/)
+5. [第 5 章 Passkey、WebAuthn 与 secp256r1](/part-11-account-abstraction/chapter-05-passkeys-webauthn/)
+6. [第 6 章 钱包调用 API 与批量调用（EIP-5792）](/part-11-account-abstraction/chapter-06-wallet-call-eip-5792/)
+7. [第 7 章 账户抽象的安全与审计](/part-11-account-abstraction/chapter-07-account-abstraction-security/)
+
+## 卷十二：密码学与 ZK 入门
+
+1. [第 1 章 哈希与 Merkle 树](/part-12-cryptography-zk/chapter-01-hash-and-merkle/)
+2. [第 2 章 公钥密码与签名：从 ECDSA 到 EIP-712](/part-12-cryptography-zk/chapter-02-signatures-and-ecdsa/)
+3. [第 3 章 承诺方案与 KZG](/part-12-cryptography-zk/chapter-03-commitments-and-kzg/)
+4. [第 4 章 SNARK 与 STARK：零知识证明在解决什么](/part-12-cryptography-zk/chapter-04-snark-and-stark/)
+5. [第 5 章 zkRollup 与 zkEVM](/part-12-cryptography-zk/chapter-05-zk-rollup-and-zk-evm/)
+6. [第 6 章 手写第一个电路：Circom 与 Noir 入门](/part-12-cryptography-zk/chapter-06-first-circuit/)
+7. [第 7 章 ZK 的应用边界与后量子迁移](/part-12-cryptography-zk/chapter-07-zk-applications-and-pq/)
+
+## 卷十三：L2 与跨链
+
+1. [第 1 章 L2 扩容格局：Rollup、Validium 与模块化](/part-13-l2-crosschain/chapter-01-l2-scaling-landscape/)
+2. [第 2 章 主流 Rollup 架构：OP Stack、Arbitrum Nitro 与 zk 系](/part-13-l2-crosschain/chapter-02-rollup-architectures/)
+3. [第 3 章 L2 费用模型与 Blob 成本](/part-13-l2-crosschain/chapter-03-l2-fee-models/)
+4. [第 4 章 桥、提款与跨链消息](/part-13-l2-crosschain/chapter-04-bridges-and-withdrawals/)
+5. [第 5 章 排序权前沿：Based Rollup、Preconfirmation 与共享排序](/part-13-l2-crosschain/chapter-05-sequencing-frontier/)
+6. [第 6 章 Intents、Solver 与 Chain Abstraction](/part-13-l2-crosschain/chapter-06-intents-and-chain-abstraction/)
+
+## 卷十四：dApp 数据层与索引工程
+
+1. [第 1 章 从事件日志到可查询数据](/part-14-data-indexing/chapter-01-from-logs-to-indexed-data/)
+2. [第 2 章 索引器引擎选型：Ponder、Envio、Subsquid 与 The Graph](/part-14-data-indexing/chapter-02-indexer-landscape/)
+3. [第 3 章 索引器的数据模型与状态设计](/part-14-data-indexing/chapter-03-indexer-design/)
+4. [第 4 章 重组、回填与一致性](/part-14-data-indexing/chapter-04-reorgs-and-consistency/)
+5. [第 5 章 实时 UX：交易状态机与乐观更新](/part-14-data-indexing/chapter-05-realtime-ux-and-tx-state/)
+6. [第 6 章 dApp 数据层架构实战](/part-14-data-indexing/chapter-06-data-layer-architecture/)
+
+## 卷十五：DeFi 2026 前沿
+
+1. [第 1 章 Uniswap V4：Singleton、Hooks 与 Flash Accounting](/part-15-defi-frontier/chapter-01-uniswap-v4/)
+2. [第 2 章 Aave V4：模块化借贷的演进](/part-15-defi-frontier/chapter-02-aave-v4/)
+3. [第 3 章 Restaking 与 EigenLayer 再读](/part-15-defi-frontier/chapter-03-restaking-and-eigenlayer/)
+4. [第 4 章 永续合约 DEX 与链上订单簿](/part-15-defi-frontier/chapter-04-perps-and-orderbook-dex/)
+5. [第 5 章 稳定币、RWA 与 2026 的资产上链](/part-15-defi-frontier/chapter-05-stablecoins-and-rwa/)
+6. [第 6 章 意图、求解器与 2026 的 MEV 格局](/part-15-defi-frontier/chapter-06-intents-solvers-and-mev/)
+
+## 卷十六：进阶测试与形式化验证
+
+1. [第 1 章 有状态不变量测试](/part-16-testing-formal/chapter-01-stateful-invariant-testing/)
+2. [第 2 章 属性测试：Echidna 与 Medusa](/part-16-testing-formal/chapter-02-echidna-and-medusa/)
+3. [第 3 章 形式化验证入门：Halmos、Certora 与 Kontrol](/part-16-testing-formal/chapter-03-formal-verification-basics/)
+4. [第 4 章 符号执行与差分测试](/part-16-testing-formal/chapter-04-symbolic-and-differential-testing/)
+5. [第 5 章 从测试到证明的工程流程](/part-16-testing-formal/chapter-05-testing-to-proof-workflow/)
+
+## 专题：安全事件复盘库
+
+- [案例 01：The DAO（2016）——先转账后记账，重入掏空史上第一个 DAO](/case-studies/01-the-dao-2016)
+- [案例 02：Parity 多签钱包（2017）——一次没锁上的初始化，和一个被删掉的库](/case-studies/02-parity-multisig-2017)
+- [案例 03：bZx（2020）——闪电贷第一次让「价格」变成可借用的武器](/case-studies/03-bzx-2020)
+- [案例 04：Harvest Finance（2020）——被闪电贷扭曲的 Vault 份额价格](/case-studies/04-harvest-finance-2020)
+- [案例 05：Cream Finance（2021）——被反复利用的抵押品价格与借贷市场](/case-studies/05-cream-finance-2021)
+- [案例 06：Poly Network（2021）——跨链消息里被放大的权限边界](/case-studies/06-poly-network-2021)
+- [案例 07：Compound（2021）——一次奖励记账错误，让 COMP 被超发约 28 万枚](/case-studies/07-compound-2021)
+- [案例 08：Wormhole（2022）——少校验一个账户，Solana 端铸出 12 万枚无抵押 wETH](/case-studies/08-wormhole-2022)
+- [案例 09：Ronin Bridge（2022）——5/9 多签失守：验证者密钥被攻破](/case-studies/09-ronin-bridge-2022)
+- [案例 10：Nomad Bridge（2022）——零值根被当成合法根，任意消息都能“被证明”](/case-studies/10-nomad-bridge-2022)
+- [案例 11：Beanstalk（2022）——闪电贷借来的治理权，在一笔交易里通过并执行恶意提案](/case-studies/11-beanstalk-2022)
+- [案例 12：Mango Markets（2022）——两个账户自成交拉高 MNGO，拿“纸面盈利”借空协议](/case-studies/12-mango-markets-2022)
+- [案例 13：Terra / UST（2022）——算法稳定币的反身性死亡螺旋](/case-studies/13-ust-terra-2022)
+- [案例 14：Euler Finance（2023）——捐给储备金把自己“捐”成坏账，再靠自清算搬空协议](/case-studies/14-euler-finance-2023)
+- [案例 15：Curve 部分池子（2023）——Vyper 重入锁失效，编译器 bug 击穿“已经审计过”的池子](/case-studies/15-curve-vyper-2023)
+
+## 附录
+
+- [资料索引](/appendix/resources)
+- [2026 版时效注记](/appendix/version-notes)
+- [面试与审查速查卡](/appendix/cheat-sheets)
+- [EIP 与升级跟踪手册](/appendix/upgrade-tracking)
+- [核心模型图示集](/appendix/diagrams)
+- [常见问题](/appendix/faq)
+- [术语表](/appendix/glossary)

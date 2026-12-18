@@ -613,6 +613,103 @@ for (const check of checks) {
 
 await validateConceptHeadings(errors);
 
+async function validateExpandedBook(errors) {
+  const bookDir = path.resolve("book");
+  const partEntries = await readdir(bookDir, { withFileTypes: true });
+  const parts = partEntries
+    .filter((entry) => entry.isDirectory() && /^part-\d+-/.test(entry.name))
+    .map((entry) => entry.name);
+
+  for (const part of parts) {
+    const volumeIndex = path.join(bookDir, part, "index.md");
+
+    if (!existsSync(volumeIndex)) {
+      errors.push(`Missing file: book/${part}/index.md`);
+      continue;
+    }
+
+    const volumeContent = await readFile(volumeIndex, "utf8");
+    for (const pattern of ["## 这一卷解决什么", "## 建议阅读顺序", "## 本卷章节"]) {
+      if (!volumeContent.includes(pattern)) {
+        errors.push(`Missing pattern "${pattern}" in book/${part}/index.md`);
+      }
+    }
+
+    const chapterEntries = await readdir(path.join(bookDir, part), { withFileTypes: true });
+
+    for (const chapterEntry of chapterEntries) {
+      if (!chapterEntry.isDirectory() || !/^chapter-\d+-/.test(chapterEntry.name)) {
+        continue;
+      }
+
+      const chapterDir = path.join(bookDir, part, chapterEntry.name);
+      const files = (await readdir(chapterDir)).filter((file) => file.endsWith(".md"));
+      const mainFiles = files.filter(
+        (file) => !["index.md", "exercises.md", "practice.md", "reading.md", "solutions.md"].includes(file)
+      );
+
+      if (mainFiles.length !== 1) {
+        errors.push(`Expected exactly one main article in book/${part}/${chapterEntry.name}, found ${mainFiles.length}`);
+      } else {
+        const mainContent = await readFile(path.join(chapterDir, mainFiles[0]), "utf8");
+        const headings = mainContent
+          .split(/\r?\n/)
+          .filter((line) => line.startsWith("## "));
+        const required = ["## 先理解什么", "## 为什么重要", "## 核心机制", "## 工程判断"];
+        const positions = required.map((heading) => headings.indexOf(heading));
+
+        if (positions.some((position) => position === -1) || positions.some((position, i) => i > 0 && position < positions[i - 1])) {
+          errors.push(`Missing or out-of-order required headings in book/${part}/${chapterEntry.name}/${mainFiles[0]}`);
+        }
+
+        if (placeholderPattern.test(mainContent)) {
+          errors.push(`Placeholder text found in book/${part}/${chapterEntry.name}/${mainFiles[0]}`);
+        }
+      }
+
+      const solutionPath = path.join(chapterDir, "solutions.md");
+
+      if (!existsSync(solutionPath)) {
+        errors.push(`Missing file: book/${part}/${chapterEntry.name}/solutions.md`);
+      } else {
+        const solutionContent = await readFile(solutionPath, "utf8");
+
+        for (const pattern of ["## 概念题", "## 分析题", "## 代码题", "## 实践验收清单"]) {
+          if (!solutionContent.includes(pattern)) {
+            errors.push(`Missing pattern "${pattern}" in book/${part}/${chapterEntry.name}/solutions.md`);
+          }
+        }
+
+        if (placeholderPattern.test(solutionContent)) {
+          errors.push(`Placeholder text found in book/${part}/${chapterEntry.name}/solutions.md`);
+        }
+      }
+    }
+  }
+
+  const caseDir = path.join(bookDir, "case-studies");
+
+  if (existsSync(caseDir)) {
+    const caseFiles = (await readdir(caseDir)).filter((file) => file.endsWith(".md") && file !== "index.md");
+
+    for (const file of caseFiles) {
+      const content = await readFile(path.join(caseDir, file), "utf8");
+
+      for (const pattern of ["## 根因分析", "## 对应章节"]) {
+        if (!content.includes(pattern)) {
+          errors.push(`Missing pattern "${pattern}" in book/case-studies/${file}`);
+        }
+      }
+
+      if (placeholderPattern.test(content)) {
+        errors.push(`Placeholder text found in book/case-studies/${file}`);
+      }
+    }
+  }
+}
+
+await validateExpandedBook(errors);
+
 if (errors.length > 0) {
   console.error("Book validation failed:");
 
