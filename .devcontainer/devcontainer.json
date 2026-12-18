@@ -1,0 +1,22 @@
+{
+  "name": "Web3 Learning · Foundry Lab",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    }
+  },
+  "postCreateCommand": "curl -L https://foundry.paradigm.xyz | bash && $HOME/.foundry/bin/foundryup && echo 'export PATH=\"$HOME/.foundry/bin:$PATH\"' >> $HOME/.bashrc && cd code/contracts-lab && $HOME/.foundry/bin/forge install foundry-rs/forge-std --no-commit",
+  "remoteEnv": {
+    "PATH": "${containerEnv:HOME}/.foundry/bin:${containerEnv:PATH}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "NomicFoundation.hardhat-solidity"
+      ]
+    }
+  },
+  "remoteUser": "vscode"
+}

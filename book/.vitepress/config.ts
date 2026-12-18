@@ -121,7 +121,8 @@ const sidebar: SidebarItem[] = (
         { text: "学习地图", link: "/learning-map" },
         { text: "全书目录", link: "/full-toc" },
         { text: "学习方法", link: "/study-method" },
-        { text: "源码阅读指南", link: "/source-code-reading-guide" }
+        { text: "源码阅读指南", link: "/source-code-reading-guide" },
+        { text: "实验台（浏览器跑 Foundry）", link: "/lab" }
       ]
     },
     {
@@ -302,6 +303,7 @@ export default defineConfig({
       { text: "学习地图", link: "/learning-map" },
       { text: "全书目录", link: "/full-toc" },
       { text: "100 天计划", link: "/part-10-training/chapter-01-roadmap-and-100-days/" },
+      { text: "实验台", link: "/lab" },
       { text: "附录", link: "/appendix/resources" }
     ],
     search: {

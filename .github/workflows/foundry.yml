@@ -1,0 +1,36 @@
+name: Foundry Lab Tests
+
+on:
+  push:
+    paths:
+      - "code/contracts-lab/**"
+      - ".github/workflows/foundry.yml"
+  pull_request:
+    paths:
+      - "code/contracts-lab/**"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: code/contracts-lab
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+
+      - name: Install forge-std
+        run: forge install foundry-rs/forge-std --no-commit
+
+      - name: Build
+        run: forge build --sizes
+
+      - name: Run tests
+        run: forge test -vvv
